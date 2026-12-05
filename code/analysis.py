@@ -1,7 +1,7 @@
 """Reproducible analysis for CISC7204 Class F Team 03.
 
-Run from any directory with:
-    python analysis.py
+Run from the repository root with:
+    python code/analysis.py
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "macao_tourism_gdp_clean.csv"
 RESULT_DIR = ROOT / "results"
 VISUAL_DIR = ROOT / "visuals"
@@ -325,4 +325,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

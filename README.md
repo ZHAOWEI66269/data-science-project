@@ -13,6 +13,8 @@ How closely did overnight tourist arrivals track real GDP per capita in Macao, a
 
 I helped import and merge the two series on calendar year and document the variables in a data dictionary. `prepare_data.py` enforces a one-to-one join, which rejects duplicate years. The merged dataset is then checked for 25 unique years covering 2000–2024 and for a nonmissing value for each measure in every year.
 
+See the [data source notes](data/DATA_SOURCES.md) for indicator definitions.
+
 ## Reproduce the analysis
 
 Install dependencies from the repository root with Python 3.10 or later:
@@ -26,8 +28,8 @@ python -m pip install -r requirements.txt
 Use the directory containing `arrivals_un_tourism_owid_2000_2024.csv` and `gdp_per_capita_world_bank_2000_2024.csv` from the course archive. This is the route used to verify the results reported below.
 
 ```sh
-python prepare_data.py --extracts "PATH_TO_EXTRACT_DIRECTORY"
-python analysis.py
+python code/prepare_data.py --extracts "PATH_TO_EXTRACT_DIRECTORY"
+python code/analysis.py
 ```
 
 ### Rerun with current provider data
@@ -35,13 +37,13 @@ python analysis.py
 With an internet connection, fetch the current releases from the links documented above. Providers may revise historical observations, so a current-data run can differ from the coursework results.
 
 ```sh
-python prepare_data.py
-python analysis.py
+python code/prepare_data.py
+python code/analysis.py
 ```
 
 Both routes write the merged CSV to `data/`. The analysis writes four charts to `visuals/` and summary statistics to `results/`.
 
-For the interactive walkthrough, install Jupyter Notebook (`python -m pip install notebook`), prepare the data with either route above, then open [macao-tourism-analysis.ipynb](macao-tourism-analysis.ipynb) and run its cells. The original coursework outputs are also available as the [correlation table](analysis_summary.csv), [correlation estimates](correlation_results.json), and [summary statistics](summary_stats.json). See the [codebook](CODEBOOK.md) for units and transformations.
+For the interactive walkthrough, install Jupyter Notebook (`python -m pip install notebook`), prepare the data with either route above, then open [analysis notebook](notebooks/CISC7204_Team03_Macao_Tourism_GDP_Analysis.ipynb) and run its cells. The original coursework outputs are also available as the [correlation table](results/analysis_summary.csv), [correlation estimates](results/correlation_results.json), and [summary statistics](results/summary_stats.json). See the [codebook](CODEBOOK.md) for units and transformations.
 
 ## Methods and findings
 
@@ -51,15 +53,15 @@ The team used pandas to join and validate annual observations, SciPy to compare 
 
 Tourist arrivals and real GDP per capita moved together more closely in levels than in their yearly changes. Pearson's *r* was 0.811 for pre-pandemic annual levels (2000–2019) and 0.559 for pre-pandemic year-over-year growth rates (2001–2019). Across the full 2000–2024 sample, the levels correlation was 0.819.
 
-![Comparison of correlations in levels and annual growth, with full-sample and pre-pandemic groups](fig4_correlation_comparison.png)
+![Comparison of correlations in levels and annual growth, with full-sample and pre-pandemic groups](visuals/fig4_correlation_comparison.png)
 
-[View the annual growth chart](fig2_yoy_growth.png).
+[View the annual growth chart](visuals/fig2_yoy_growth.png).
 
 ### Recovery in 2024 compared with 2019
 
 In 2024, arrivals stood at 86.1% of their own 2019 level and real GDP per capita stood at 83.7% of its own 2019 level. The two recovery rates differed by 2.4 percentage points.
 
-![Two bars show that 2024 arrivals reached 86.1% of 2019 and GDP per capita reached 83.7%](fig3_recovery_2024_vs_2019.png)
+![Two bars show that 2024 arrivals reached 86.1% of 2019 and GDP per capita reached 83.7%](visuals/fig3_recovery_2024_vs_2019.png)
 
 ## Limitation
 
