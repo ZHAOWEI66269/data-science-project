@@ -41,6 +41,8 @@ python analysis.py
 
 Both routes write the merged CSV to `data/`. The analysis writes four charts to `visuals/` and summary statistics to `results/`.
 
+For the interactive walkthrough, install Jupyter Notebook (`python -m pip install notebook`), prepare the data with either route above, then open [macao-tourism-analysis.ipynb](macao-tourism-analysis.ipynb) and run its cells. The original coursework outputs are also available as the [correlation table](analysis_summary.csv), [correlation estimates](correlation_results.json), and [summary statistics](summary_stats.json). See the [codebook](CODEBOOK.md) for units and transformations.
+
 ## Methods and findings
 
 The team used pandas to join and validate annual observations, SciPy to compare Pearson and Spearman correlations in levels and annual growth rates, and Matplotlib to show historical trends and recovery.
@@ -50,6 +52,8 @@ The team used pandas to join and validate annual observations, SciPy to compare 
 Tourist arrivals and real GDP per capita moved together more closely in levels than in their yearly changes. Pearson's *r* was 0.811 for pre-pandemic annual levels (2000–2019) and 0.559 for pre-pandemic year-over-year growth rates (2001–2019). Across the full 2000–2024 sample, the levels correlation was 0.819.
 
 ![Comparison of correlations in levels and annual growth, with full-sample and pre-pandemic groups](fig4_correlation_comparison.png)
+
+[View the annual growth chart](fig2_yoy_growth.png).
 
 ### Recovery in 2024 compared with 2019
 
